@@ -1,5 +1,8 @@
 ## Option if Compile lynx from source
 
+> Dependencies:
+> gcc, make, ncurses-devel, libopenssl-devel, libz, libbz2-1, gettext-tools, pkg-config
+
 ```build
 #!/bin/sh
 
