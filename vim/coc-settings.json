@@ -2,9 +2,9 @@
   "languageserver": {
     "golang": {
       "enable": false,
-      "command": "gopls",
-      "rootPatterns": ["go.mod", ".git/"],
-      "filetypes": ["go"],
+      // "command": "gopls",
+      // "rootPatterns": ["go.mod", ".git/"],
+      // "filetypes": ["go"],
       "initializationOptions": {
         "analyses": {
           "fillstruct": true,

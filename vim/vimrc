@@ -155,6 +155,8 @@ set ruf=%30(%=%#LineNr#%.50F\ [%{strlen(&ft)?&ft:'none'}]\ %l:%c\ %p%%%)
 " stop complaints about switching buffer with changes
 set hidden
 
+set cinoptions+=:0
+
 " command history
 set history=100
 
@@ -206,7 +208,7 @@ map <leader>j :bp<CR>
 nmap <C-x> :bd<CR>
 map <leader>cr :silent! CocRestart<CR>
 map <leader>d :CocDiagnostics<CR>
-map <C-k> :GoDocBrowser<CR>
+"map <C-k> :GoDocBrowser<CR>
 map <leader><F1> :set nonumber!<CR>
 nmap <F2> :call <SID>SynStack()<CR>
 "set pastetoggle=<F3>
@@ -386,7 +388,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
 
 
   " lsp completion
-  let g:go_def_mapping_enabled = 1
+  " let g:go_def_mapping_enabled = 0
   "nmap <silent> gd <Plug>(coc-definition)
   "nmap <silent> gy <Plug>(coc-type-definition)
   "nmap <silent> gi <Plug>(coc-implementation)
@@ -417,7 +419,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "let g:vim_asciidoc_initial_foldlevel=1
 
   " disable ALE's LSP completion (use CoC instead)
-  let g:ale_completion_enabled = 1
+  " let g:ale_completion_enabled = 1
 
   set signcolumn=yes
   let g:ale_set_signs = 1
