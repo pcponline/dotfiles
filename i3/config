@@ -51,6 +51,10 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 # Brightness (requires brightnessctl)
 bindsym XF86MonBrightnessUp exec brightnessctl set +1000
 bindsym XF86MonBrightnessDown exec brightnessctl set 1000-
+
+# alternative adjust
+bindsym $mod+Shift+F2 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
+bindsym $mod+Shift+F3 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
 bindsym $mod+Shift+F4 exec brightnessctl set 10%-
 bindsym $mod+Shift+F5 exec brightnessctl set +10%
 
@@ -179,10 +183,16 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
-# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+# restart i3 inplace (preserves your layout/session, can be used 
+# to upgrade i3)
 bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the \
+exit shortcut. Do you really want to exit i3? This will end your X \
+session.' -B 'Yes, exit i3' 'i3-msg exit'"
+bindsym $mod+Shift+p exec "i3-nagbar -t warning -m 'You pressed the \
+poweroff shortcut. Do you really want to shutdown i3? This will turn \
+off your computer.' -b 'Yes, shutdown i3' 'poweroff'"
 
 # use window title, but no border
 bindsym $mod+t border normal 3

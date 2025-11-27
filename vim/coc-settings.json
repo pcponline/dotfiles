@@ -1,28 +1,28 @@
 {
   "languageserver": {
     "golang": {
-      "enable": false,
+      "enable": false
       // "command": "gopls",
       // "rootPatterns": ["go.mod", ".git/"],
       // "filetypes": ["go"],
-      "initializationOptions": {
-        "analyses": {
-          "fillstruct": true,
-          "nonewvars": true,
-          "unusedparams": true,
-          "unusedwrite": true,
-          "unusedvariable": false,
-          "useany": true,
-          "composites": true,
-          "shadow": true,
-          "ST1003": true,
-          "SA1019": true
-        },
-        "staticcheck": true,
-        "gofumpt": true,
-        "usePlaceholders": true,
-        "completeUnimported": true
-      }
+      // "initializationOptions": {
+        // "analyses": {
+         // "fillstruct": true,
+         // "nonewvars": true,
+         // "unusedparams": true,
+         // "unusedwrite": true,
+         // "unusedvariable": false,
+         // "useany": true,
+         // "composites": true,
+         // "shadow": true,
+         // "ST1003": true,
+         // "SA1019": true
+        // },
+        // "staticcheck": true,
+        // "gofumpt": true,
+        // "usePlaceholders": true,
+        // "completeUnimported": true
+      // }
     }
   },
 

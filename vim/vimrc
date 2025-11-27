@@ -64,7 +64,7 @@ set noignorecase
 set spc=
 
 " avoid most of the 'Hit Enter ...' messages
-set shortmess=aoOtTI
+set shortmess=caoOtTI
 
 " prevents truncated yanks, deletes, etc.
 set viminfo='20,<1000,s1000
@@ -234,7 +234,7 @@ au bufnewfile,bufRead .dockerignore set filetype=gitignore
 au bufnewfile,bufRead .bashrc,.bash_profile set filetype=bash
 au bufnewfile,bufRead *gitconfig set filetype=gitconfig
 au bufnewfile,bufRead /tmp/psql.edit.* set syntax=sql
-au bufnewfile,bufRead *.go set nospell spellcapcheck=0
+au bufnewfile,bufRead *.go set spell spellcapcheck=0
 au bufnewfile,bufRead commands.yaml set spell
 au bufnewfile,bufRead *.{txt,md,adoc} set spell nonumber
 
