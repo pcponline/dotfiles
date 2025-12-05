@@ -131,7 +131,7 @@ STARTFILE:https://lynx.invisible-island.net/
 #
 #HELPFILE:https://lynx.invisible-island.net/lynx_help/lynx_help_main.html
 .ex
-HELPFILE:file://localhost/home/prchop/.local/share/lynx_help/lynx_help_main.html
+HELPFILE:file://localhost/home/dyyoso/.local/share/lynx_help/lynx_help_main.html
 
 .h2 DEFAULT_INDEX_FILE
 # DEFAULT_INDEX_FILE is the default file retrieved when the
