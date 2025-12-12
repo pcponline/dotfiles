@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+exec yt-dlp \
+	-f 'bv*+ba' --write-auto-subs \
+	--embed-subs --merge-output-format mp4 \
+	--ignore-errors --output "%(title)s.%(ext)s" "$@"

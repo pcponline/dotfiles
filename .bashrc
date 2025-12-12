@@ -241,7 +241,7 @@ alias scripts='cd $SCRIPTS'
 alias todo='$EDITOR $DOCUMENTS/tmpnotes/.todo.md'
 alias temp='cd $(mktemp -d)'
 alias '?'=brave-lynx
-alias '??'=brave
+alias '??'=brave-w3m
 alias '???'=chat
 alias work="timer -f 50m -n '🔥️ Time to Work' && \
 	paplay /usr/share/sounds/freedesktop/stereo/complete.oga \
@@ -260,6 +260,7 @@ _have timer && . <(timer completion bash)
 _have pandoc && . <(pandoc --bash-completion)
 _have dlv && . <(dlv completion bash)
 _have sqlc && . <(sqlc completion bash)
+_have mods && . <(mods completion bash)
 
 # disable internal keyboard
 # _have keyboard && keyboard off
