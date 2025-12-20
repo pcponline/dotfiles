@@ -55,10 +55,13 @@ cursor-style = "block"
 cursor-style-blink = true
 
 # Transparent
-background-opacity = 0.90
+background-opacity = 0.92
 
 window-decoration = "none"
-maximize = true
+window-width = 155
+window-height = 35
+#maximize = true
+
 
 copy-on-select = true
 mouse-hide-while-typing = true
