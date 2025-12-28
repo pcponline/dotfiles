@@ -184,6 +184,7 @@ function! GrepPrompt()
   let word = input('Search for: ')
   if word != ''
     execute 'silent! grep ' . shellescape(word) . ' -g "!{node_modules,.git}/**"'
+    copen
   endif
 endfunction
 
@@ -191,16 +192,18 @@ endfunction
 xnoremap <silent> K :move '<-2<CR>gv-gv
 xnoremap <silent> J :move '>+1<CR>gv-gv
 nnoremap <C-L> :nohl<CR><C-L>
-nmap <leader>w :set nowrap!<CR>
+nmap <leader>nw :set nowrap!<CR>
 nmap <leader>p :set paste<CR>i
 nnoremap <leader>/ :edit **/
 nnoremap <leader>. :find **/
 nnoremap <leader>, :buf *
 nmap <leader>e :Ex<CR>
 nmap <leader>lb :buffers<CR>
-nmap <leader>cw :cwindow<CR>
-nmap <leader>co :copen<CR>
-nmap <leader>cc :cclose<CR>
+nmap <leader>ww :cwindow<CR>
+nmap <leader>wo :copen<CR>
+nmap <leader>wc :cclose<CR>
+nnoremap <leader><M-,> :cnext<CR>
+nnoremap <leader><M-.> :cprev<CR>
 nmap <leader>gw :silent! grep <C-R><C-W> -g "!{node_modules,.git}/**"<CR>
 nmap <leader>gs :call GrepPrompt()<CR>
 nmap <leader>k :bn<CR>
