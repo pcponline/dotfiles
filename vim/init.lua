@@ -8,7 +8,7 @@ local plugins = {
   "treesitter",
   "gitsigns",
   "harpoon",
-  "zettelkasten",
+  -- "zettelkasten",
   "telescope",
   "autopairs",
 }
@@ -49,6 +49,10 @@ vim.diagnostic.config({
 
 ---- Set the statusline without background colors
 --vim.opt.statusline = "%f %m %r %= %y %l:%c %p%%"
+
+-- This reorders the column to: Fold | Line Number | Sign Column
+vim.opt.statuscolumn = "%C%l%s"
+vim.opt.numberwidth = 1
 
 local screenkey_available = vim.fn.has("nvim-0.10") == 1
 	and vim.fn.getenv("NVIM_SCREENKEY") ~= nil

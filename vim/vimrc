@@ -12,7 +12,7 @@ filetype plugin on
 filetype indent on
 
 " Add numbers to each line on the left-hand side.
-set nonumber
+set number
 
 " Auto write files when changing
 set autowrite
@@ -96,7 +96,7 @@ set showmode
 
 " max text width
 set textwidth=72
-set colorcolumn=+1
+"set colorcolumn=+1
 
 " left column
 set foldcolumn=0
@@ -234,7 +234,7 @@ au bufnewfile,bufRead .dockerignore set filetype=gitignore
 au bufnewfile,bufRead .bashrc,.bash_profile set filetype=bash
 au bufnewfile,bufRead *gitconfig set filetype=gitconfig
 au bufnewfile,bufRead /tmp/psql.edit.* set syntax=sql
-au bufnewfile,bufRead *.go set spell spellcapcheck=0
+au bufnewfile,bufRead *.go set nospell spellcapcheck=0
 au bufnewfile,bufRead commands.yaml set spell
 au bufnewfile,bufRead *.{txt,md,adoc} set spell nonumber
 
@@ -354,9 +354,9 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
     Plug 'fatih/vim-go' " GoInstallBinaries separately
     Plug 'vim-pandoc/vim-pandoc'
     Plug 'rwxrob/vim-pandoc-syntax-simple'
-    Plug 'Furkanzmc/zettelkasten.nvim'
     Plug 'dense-analysis/ale'
     Plug 'windwp/nvim-autopairs'
+    "Plug 'Furkanzmc/zettelkasten.nvim'
     "Plug 'habamax/vim-asciidoctor'
     "Plug 'kana/vim-textobj-user'
     "Plug 'mjakl/vim-asciidoc'
