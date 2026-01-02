@@ -366,7 +366,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
     "Plug 'preservim/nerdtree'
 
     if has('nvim') || v:version >= 10.0
-      Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+      Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'master', 'do': ':TSUpdate'}
       Plug 'neoclide/coc.nvim', {'branch': 'release'}
       Plug 'nvim-lua/plenary.nvim',
       Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }

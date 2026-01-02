@@ -45,7 +45,7 @@
 # Font
 font-family = "Iosevka Nerd Font Mono"
 font-style = "Medium"
-font-size = 12
+font-size = 14
 
 #theme = GruvboxDarkHard
 theme = gruvbox-custom
@@ -55,7 +55,7 @@ cursor-style = "block"
 cursor-style-blink = true
 
 # Transparent
-background-opacity = 0.92
+background-opacity = 0.98
 
 window-decoration = "none"
 window-width = 155
