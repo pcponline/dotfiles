@@ -4,6 +4,7 @@ set -e
 ln -sf "$PWD/.bashrc" "$HOME/.bashrc"
 ln -sf "$PWD/.profile" "$HOME/.profile"
 ln -sf "$PWD/.dircolors" "$HOME/.dircolors"
+ln -sf "$PWD/tmux/.tmux.conf" "$HOME/.tmux.conf"
 
 #rm "$HOME/Scripts" 2>/dev/null
 #ln -sf "$PWD/scripts" "$HOME/Scripts"
