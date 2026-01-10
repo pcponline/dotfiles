@@ -424,7 +424,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   " disable ALE's LSP completion (use CoC instead)
   " let g:ale_completion_enabled = 1
 
-  set signcolumn=yes
+  set signcolumn=number
   let g:ale_set_signs = 1
   let g:ale_sign_info = '✨'
   let g:ale_sign_error = '🔥'

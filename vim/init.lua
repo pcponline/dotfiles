@@ -51,7 +51,9 @@ vim.diagnostic.config({
 --vim.opt.statusline = "%f %m %r %= %y %l:%c %p%%"
 
 -- This reorders the column to: Fold | Line Number | Sign Column
-vim.opt.statuscolumn = "%C%l%s"
+-- vim.opt.statuscolumn = "%C%l%s"
+
+-- Set minimal number of columns to use for the line number
 vim.opt.numberwidth = 1
 
 local screenkey_available = vim.fn.has("nvim-0.10") == 1
