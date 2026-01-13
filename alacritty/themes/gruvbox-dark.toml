@@ -3,9 +3,11 @@
 # Default colors
 [colors.primary]
 # hard contrast background = = '#1d2021'
-background = '#282828'
 # soft contrast background = = '#32302f'
-foreground = '#ebdbb2'
+# background = '#282828'
+background = '#1D2021'
+# foreground = '#ebdbb2'
+foreground = '#d4be98'
 
 # Normal colors
 [colors.normal]
@@ -17,7 +19,8 @@ yellow  = '#d79921'
 blue    = '#458588'
 magenta = '#b16286'
 cyan    = '#689d6a'
-white   = '#a89984'
+white   = '#d4be98'
+# white   = '#a89984'
 
 # Bright colors
 [colors.bright]
@@ -28,4 +31,4 @@ yellow  = '#fabd2f'
 blue    = '#83a598'
 magenta = '#d3869b'
 cyan    = '#8ec07c'
-white   = '#ebdbb2'
+white   = '#ddc7a1'
