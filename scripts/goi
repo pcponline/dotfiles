@@ -4,3 +4,4 @@ path="$1"
 path="${path%/}"
 # file=${path##*/}
 exec go install "$path"
+

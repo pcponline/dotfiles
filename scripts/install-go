@@ -3,14 +3,13 @@ use v5.26;
 
 for my $tool (qw(jq tar curl)) {
     system("command -v $tool > /dev/null 2>&1") == 0
-        or die "$tool not found\n";
+    or die "$tool not found\n";
 }
 
 sub lookup_file {
     my $os   = lc(`uname -s`);
     my $arch = `uname -m`;
     chomp( $arch, $os );
-    # $arch = ($arch eq "x86_64") ? "amd64" : $arch;
     $arch = 'amd64' if ($arch eq 'x86_64');
     $arch = 'arm64' if ($arch eq 'aarch64');
     my $file = `curl -sSL "https://go.dev/dl/?mode=json" \\
@@ -31,7 +30,7 @@ sub downloads {
 }
 
 my $file = lookup_file();
-say "file found: $file";
+say "File found: $file";
 not $file and die "no file found to fetch";
 my $downloads = downloads();
 my $path      = $downloads . '/' . $file;

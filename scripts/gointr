@@ -5,4 +5,4 @@ path="${path%/}"
 file=${path##*/}
 entr bash -c "clear; go install $path; $file" < <(find . -name '*.go')
 
-# find . -name '*.go' | entr bash -c "clear; go install $path; $file"
+#find . -name '*.go' | entr bash -c "clear; go install $path; $file"

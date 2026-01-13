@@ -1,0 +1,108 @@
+#!/bin/bash
+
+# 8ball answers any question with a random answer like the magic eight
+# ball toy. If any argument is passed it assumes the combined arguments
+# are the question, otherwise, it waits and prompts the user to type in
+# a question and will continue to wait and prompt for subsequent
+# questions providing essenstial life advice.
+
+green="\e[32m"
+yellow="\e[33m"
+blue="\e[34m"
+red="\e[31m"
+reset="\e[0m"
+
+# TODO get the full path to the current working directory no matter
+# where we are on the system
+
+declare art=$blue'
+        ____
+    ,dP9CGG88@b,
+  ,IP  _   Y888@@b,
+ dIi  (_)   G8888@b
+dCII  (_)   G8888@@b
+GCCIi     ,GG8888@@@
+GGCCCCCCCGGG88888@@@
+GGGGCCCGGGG88888@@@@...
+Y8GGGGGG8888888@@@@P.....
+ Y88888888888@@@@@P......
+  `Y8888888@@@@@@P......
+    `@@@@@@@@@@P ......
+       """""".......
+'$reset
+
+declare dir="${0%%/*}"
+# If you're already in the directory with the answers.txt, it resolves correctly.
+readarray -t answers <"${dir:-.}/answers.txt"
+# Without the answers.txt, it resolves correctly, because we specify the default path
+# readarray -t answers <"${dir:-$GHREPOS/learn-scripting}/answers.txt"
+
+declare -a answers=(
+	'It is certain'
+	'Reply hazy, try again'
+	'Don'\''t count on it'
+	'It is decidedly so'
+	'Ask again later'
+	'My replay is no'
+	'Without a doubt'
+	'Better not tell you now'
+	'My sources say no'
+	'Yes definitely'
+	'Cannot predic now'
+	'You may rely on it'
+	'Concentrate and ask again'
+	'Very doubful'
+	'As I see it, yes'
+	'Most likely'
+	'Outlook good'
+	'Yes'
+	'Signs point to yes'
+)
+
+welcome() {
+	echo -e "$art"
+	printf "$red\n"
+	cat <<-EOM
+		"Welcome to magic eight ball.
+		Enter a yes or no question and your answer will be granted."
+	EOM
+	printf "$reset"
+}
+
+8ball() {
+	local $i
+	welcome
+	while IFS= read -p "> " line; do
+		printf "${yellow}Q${reset}: %s\n" "$line"
+		printf "${green}A${reset}: %s\n" "${answers[RANDOM % ${#answers}]}"
+
+		# TODO using match logic comparison, if statements and RANDOM create
+		# random yes,	no, maybe answer (no arrays yet)
+		# 		i=$((RANDOM % 3))
+
+		# 		((i == 0)) && echo "Yes." && continue
+		# 		((i == 1)) && echo "No." && continue
+		# 		((i == 2)) && echo "Maybe" && continue
+		# 		echo "Random error."
+
+		# 		if ((i == 0)); then
+		# 			printf "Yes."
+		# 		elif ((i == 1)); then
+		# 			printf "No."
+		# 		elif ((i == 2)); then
+		# 			printf "Maybe."
+		# 		else
+		# 			printf "Randomization Error."
+		# 		fi
+
+		# 		case "$i" in
+		# 		0) printf "Yes." ;;
+		# 		1) printf "No." ;;
+		# 		2) printf "Maybe." ;;
+		# 		*) printf "What/" ;;
+		# 		esac
+
+	done
+}
+
+8ball

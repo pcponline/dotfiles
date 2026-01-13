@@ -5,6 +5,9 @@ if ! _have mods; then
 	echo "requires charmbracelet/mods"
 	exit 1
 fi
+
 GOOGLE_API_KEY="$(cat ~/.config/gemini/key)" mods -a google \
-	-m gemini-2.0-flash-001 --word-wrap 68 --no-cache --status-text "Humm..." "$*"
-# OPENAI_API_KEY="$(cat ~/.config/gpt/key)" mods -t "GPT" --status-text "Humm..." "$*" | glow
+	-m gemini-2-flash --word-wrap 62 --no-cache \
+	--status-text "Humm..." "$*"
+# OPENAI_API_KEY="$(cat ~/.config/gpt/key)" mods -t "GPT" --status-text "Humm..." "$*"
+#gemini-2.0-flash-001

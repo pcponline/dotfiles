@@ -29,12 +29,12 @@ my $path        = $temp . '/' . $tar;
 my $install_dir = $ENV{HOME} . '/.local/bin';
 say "Installing gh into $install_dir ... ";
 
-`curl -fL "$url" -o "$path"`;
-`tar -C $temp -xzf "$path"`;
-`mkdir -p "$install_dir"`;
-`cp "$temp/$tar/bin/gh" "$install_dir"`;
-# `rm -rf $temp`; ## optional
+# `curl -fL "$url" -o "$path"`;
+# `tar -C $temp -xzf "$path"`;
+# `mkdir -p "$install_dir"`;
+# `cp "$temp/$tar/bin/gh" "$install_dir"`;
+# `rm -rf $temp`;
 
-say "Installed.";
+# say "Installed.";
 
 # Reference: Rob Muhelstein @https://linktr.ee/rwxrob

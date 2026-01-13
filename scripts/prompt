@@ -1,0 +1,11 @@
+#!/bin/bash
+
+red=$'\e[31m'
+yellow=$'\e[33m'
+magenta=$'\e[35m'
+reset=$'\e[0m'
+
+printf "%s%s > %s" "$magenta" "$*" "$yellow" 1>&2 # send to stderr
+read -r line                                      # capture stdin
+echo -n "$reset" 1>&2                             # send to stderr
+echo "$line"                                      # actual output suitable for comsumption
