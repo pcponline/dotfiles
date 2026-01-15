@@ -16,6 +16,10 @@ case $- in
 *) return ;;
 esac
 
+# source the fedora global definition first
+# NOTE: must be sourced before to prevent interference
+test -f /etc/bashrc && . /etc/bashrc
+
 test -s ~/.alias && . ~/.alias || true
 
 _have() { type "$1" &>/dev/null; }
@@ -116,6 +120,17 @@ export PYTHONDONTWRITEBYTECODE=2
 # export TERM="xterm-256color"
 # export COLORTERM="truecolor"
 
+# gruvbox-material
+export LS_COLORS="di=38;5;245:fi=38;5;223:ln=38;5;179:ex=38;5;108:*.txt=38;5;223"
+export LESS="-FXR"
+export LESS_TERMCAP_md=$'\e[1;33m'       # start bold (yellow)
+export LESS_TERMCAP_mb=$'\e[1;35m'       # start blinking (magenta)
+export LESS_TERMCAP_me=$'\e[0m'          # end bold/blinking
+export LESS_TERMCAP_so=$'\e[38;5;108;1m' # start standout (green bold)
+export LESS_TERMCAP_se=$'\e[0m'          # end standout
+export LESS_TERMCAP_us=$'\e[4m'          # start underline
+export LESS_TERMCAP_ue=$'\e[0m'          # end underline
+
 set-editor() {
 	export EDITOR="$1"
 	export VISUAL="$1"
@@ -203,7 +218,7 @@ pathappend \
 	/bin
 
 # cd path
-export CDPATH=".:$GHREPOS:$DOTFILES:$REPOS:$HOME"
+export CDPATH=".:$HOME:$GHREPOS:$DOTFILES:$REPOS"
 
 # additional man path
 export MANPATH="$HOME/.local/share/man:$MANPATH"
@@ -229,11 +244,12 @@ alias dot='cd $DOTFILES'
 alias e='emacs -nw'
 alias ghrepos='cd $GHREPOS'
 alias gp='git push'
+alias ls='ls --color=auto'
 alias neo='neo -D -c gold'
 alias note='cd $DOCUMENTS/tmpnotes/'
 alias vc='NVIM_APPNAME=nvim-clean nvim'
 alias vw='NVIM_APPNAME=nvim-clean nvim -RM'
-alias nvi='NVIM_APPNAME=nvim-kick nvim'
+#alias nvi='NVIM_APPNAME=nvim-kick nvim'
 alias out='loginctl terminate-user $USER'
 alias path='echo -e "${PATH//:/\\n}"'
 alias cdpath='echo -e "${CDPATH//:/\\n}"'
@@ -260,7 +276,7 @@ _source_if "$HOME/.bash_personal"
 
 # source external completion
 _have timer && . <(timer completion bash)
-_have pandoc && . <(pandoc --bash-completion)
+# _have pandoc && . <(pandoc --bash-completion)
 _have dlv && . <(dlv completion bash)
 _have sqlc && . <(sqlc completion bash)
 _have mods && . <(mods completion bash)
