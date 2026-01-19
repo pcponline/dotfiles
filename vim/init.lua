@@ -85,15 +85,10 @@ local builtin = require("telescope.builtin")
 vim.keymap.set("n", "<C-p>", function()
 	builtin.find_files({
 		find_command = {
-			"fd",
-			"--type",
-			"f",
-			"--strip-cwd-prefix",
-			"--hidden",
-			"--exclude",
-			"node_modules",
-			"--exclude",
-			".git",
+     "fd",
+      "--type", "f",
+      "--strip-cwd-prefix",
+      "--hidden",
 		},
 	})
 end, opts)

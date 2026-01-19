@@ -36,12 +36,13 @@
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
-(setq display-line-numbers-type t)
+(setq display-line-numbers-type nil)
+;; (setq display-line-numbers-width 1)
 ;; (setq display-line-numbers-type 'relative)
-(setq display-line-numbers-width-start t)
-;; (setq display-line-numbers-type nil)
+;; (setq display-line-numbers-width-start t)
 
-(add-to-list 'load-path "~/Repos/github.com/akermu/emacs-libvterm")
+(after! evil
+  (blink-cursor-mode 1))
 
 ;;; change leader key to default vim
 (setq doom-leader-key ","
@@ -56,6 +57,8 @@
 (setq doom-variable-pitch-font (font-spec :family "Iosevka Nerd Font" :size 18))
 (setq doom-big-font (font-spec :family "Iosevka Nerd Font" :size 18))
 
+(add-to-list 'load-path "~/Repos/github.com/akermu/emacs-libvterm")
+
 ;; disable save confirm
 (setq confirm-kill-emacs nil)
 
@@ -65,6 +68,10 @@
   ;; (nerd-icons-scale-factor 2)
   ;; (nerd-icons-default-adjust -.075)
   (doom-modeline-major-mode-icon t))
+
+(after! treemacs
+  (treemacs-follow-mode 1)
+  (setq treemacs-width 40))
 
 (require 'ido-completing-read+)
 (ido-mode 1)
@@ -110,6 +117,8 @@
 ;; automatically organize imports
 (add-hook 'go-mode-hook (lambda () (flycheck-mode -1)))
 (add-hook 'go-mode-hook #'lsp-deferred)
+(setq lsp-gopls-hover-kind "FullDocumentation")
+
 (add-hook 'python-mode-hook #'lsp-deferred)
 
 ;; Make sure you don't have other goimports hooks enabled.
@@ -158,9 +167,9 @@
 (add-hook 'markdown-mode-hook #'turn-off-smartparens-mode)
 
 (require 'xclip)
-(require 'ruff-format)
 (xclip-mode 1)
-(add-hook 'python-mode-hook 'ruff-format-on-save-mode)
+; (require 'ruff-format)
+; (add-hook 'python-mode-hook 'ruff-format-on-save-mode)
 
 ;; keymap
 (global-set-key (kbd "C-c l n") 'display-line-numbers-mode)

@@ -44,6 +44,12 @@ main() {
 		workTwentyFive
 		restFive
 		;;
+	rest5)
+		restFive
+		;;
+	rest10)
+		restTen
+		;;
 	*)
 		workFifty
 		restTen
