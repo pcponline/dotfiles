@@ -25,7 +25,7 @@ vim.cmd([[
   highlight NonText guibg=NONE
   highlight SpellBad guibg=#1c1c1c guifg=#d70000 gui=NONE
   highlight SpellRare guibg=#1c1c1c guifg=#d70000 gui=NONE
-  highlight CursorLine guibg=#282828 guifg=NONE
+  highlight CursorLine guibg=#1D2021 guifg=NONE
 ]])
 
 vim.diagnostic.config({
@@ -88,6 +88,10 @@ vim.keymap.set("n", "<C-p>", function()
      "fd",
       "--type", "f",
       "--strip-cwd-prefix",
+      "--exclude",
+      ".git",
+      "--exclude",
+      "node_modules",
       "--hidden",
 		},
 	})
