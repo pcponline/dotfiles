@@ -25,7 +25,7 @@ vim.cmd([[
   highlight NonText guibg=NONE
   highlight SpellBad guibg=#1c1c1c guifg=#d70000 gui=NONE
   highlight SpellRare guibg=#1c1c1c guifg=#d70000 gui=NONE
-  highlight CursorLine guibg=#1D2021 guifg=NONE
+  highlight CursorLine guibg=#32302F guifg=NONE
 ]])
 
 vim.diagnostic.config({
