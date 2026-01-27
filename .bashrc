@@ -281,6 +281,7 @@ _have dlv && . <(dlv completion bash)
 _have sqlc && . <(sqlc completion bash)
 _have mods && . <(mods completion bash)
 _have crush && . <(crush completion bash)
+_have pomo && . <(pomo completion bash)
 
 # disable internal keyboard
 # _have keyboard && keyboard off

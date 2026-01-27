@@ -21,7 +21,7 @@ set autowrite
 set autoread
 
 " Highlight cursorline horizontally
-set cursorline
+set nocursorline
 
 " decrease delay when press a key
 set timeoutlen=300
