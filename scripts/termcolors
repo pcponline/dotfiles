@@ -21,16 +21,16 @@ blink=""
 reset=""
 
 if test -t 1; then
-  black="\e[30m"
-  red="\e[31m"
-  green="\e[32m"
-  yellow="\e[33m"
-  blue="\e[34m"
-  magenta="\e[35m"
-  cyan="\e[36m"
-  white="\e[37m"
-  blink="\e[5m"
-  reset="\e[0m"
+	black="\e[30m"
+	red="\e[31m"
+	green="\e[32m"
+	yellow="\e[33m"
+	blue="\e[34m"
+	magenta="\e[35m"
+	cyan="\e[36m"
+	white="\e[37m"
+	blink="\e[5m"
+	reset="\e[0m"
 fi
 echo POSIX:
 printf "${black}black=\"\\\e[30m\"
@@ -41,7 +41,7 @@ ${blue}blue=\"\\\e[34m\"
 ${magenta}magenta=\"\\\e[35m\"
 ${cyan}cyan=\"\\\e[36m\"
 ${white}white=\"\\\e[37m\"
-reset=\"\\\e[0m\"
+${reset}reset=\"\\\e[0m\"
 "
 echo
 echo BASH:
@@ -53,6 +53,5 @@ ${blue}blue=$'\\\e[34m'
 ${magenta}magenta=$'\\\e[35m'
 ${cyan}cyan=$'\\\e[36m'
 ${white}white=$'\\\e[37m'
-reset=$'\\\e[0m'
+${reset}reset=\'\\\e[0m\'
 "
-

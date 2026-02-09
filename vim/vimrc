@@ -35,7 +35,7 @@ set expandtab
 "set softtabstop=2
 set smarttab
 
-set shiftwidth=2
+"set shiftwidth=2
 
 if v:version >= 800
   " stop vim from silently messing with files that it shouldn't
