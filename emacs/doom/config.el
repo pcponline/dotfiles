@@ -52,12 +52,14 @@
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory "~/Documents/org/")
 
-;; set font
-(setq doom-font (font-spec :family "Iosevka Nerd Font" :size 18))
+(setq doom-font (font-spec :family "Iosevka Nerd Font" :size 18 :weight 'semi-light))
 (setq doom-variable-pitch-font (font-spec :family "Iosevka Nerd Font" :size 18))
 (setq doom-big-font (font-spec :family "Iosevka Nerd Font" :size 18))
-
 (add-to-list 'load-path "~/Repos/github.com/akermu/emacs-libvterm")
+
+(setq-default tab-width 8)
+; (setq-default indent-tabs-mode nil)
+(setq-default standard-indent 8)
 
 ;; disable save confirm
 (setq confirm-kill-emacs nil)
@@ -69,9 +71,12 @@
   ;; (nerd-icons-default-adjust -.075)
   (doom-modeline-major-mode-icon t))
 
+(column-number-mode 1)
+(show-paren-mode 1)
+
 (after! treemacs
   (treemacs-follow-mode 1)
-  (setq treemacs-width 40))
+  (setq treemacs-width 26))
 
 (require 'ido-completing-read+)
 (ido-mode 1)
@@ -98,7 +103,7 @@
   (rg-enable-default-bindings))  ;; Optional default keybindings
 
 (after! rg
-  (set-popup-rule! "^\\*rg\\*" :size 0.35 :side 'bottom :select t :quit t))
+  (set-popup-rule! "^\\*rg\\*" :size 0.40 :side 'bottom :select t :quit t))
 
 (defun +default/search-project-for-symbol-at-point ()
   (interactive)

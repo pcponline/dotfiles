@@ -6,15 +6,15 @@ vim.treesitter.stop = function() end
 vim.g.mapleader = ","
 vim.g.maplocalleader = "\\"
 
-vim.api.nvim_create_autocmd("FileType", {
+vim.api.nvim_create_autocmd("filetype", {
   pattern = "lua",
   callback = function()
     vim.treesitter.stop()
   end,
 })
 
-function GrepPrompt()
-  local word = vim.fn.input('Search for: ')
+function grepprompt()
+  local word = vim.fn.input('search for: ')
   if word ~= '' then
     vim.cmd('silent! grep ' .. vim.fn.shellescape(word) .. ' -g "!{node_modules,.git}/**"')
     vim.cmd('copen')
@@ -24,14 +24,14 @@ end
 local opts = { noremap = true, silent = true }
 local keymap = vim.keymap.set
 
-keymap("n", "<leader>nw", ":set nowrap!<CR>", opts)
-keymap("n", "<leader>ww", ":cwindow<CR>", opts)
-keymap("n", "<leader>wo", ":copen<CR>", opts)
-keymap("n", "<leader>wc", ":cclose<CR>", opts)
-keymap("n", "<leader>gw", ":silent! grep <C-R><C-W> -g '!{node_modules,.git}/**'<CR>", opts)
-keymap("n", "<leader>gs", GrepPrompt, opts)
-keymap("n", "<leader><M-,>", ":cnext<CR>", opts)
-keymap("n", "<leader><M-.>", ":cprev<CR>", opts)
+keymap("n", "<leader>nw", ":set nowrap!<cr>", opts)
+keymap("n", "<leader>ww", ":cwindow<cr>", opts)
+keymap("n", "<leader>wo", ":copen<cr>", opts)
+keymap("n", "<leader>wc", ":cclose<cr>", opts)
+keymap("n", "<leader>gw", ":silent! grep <c-r><c-w> -g '!{node_modules,.git}/**'<cr>", opts)
+keymap("n", "<leader>gs", grepprompt, opts)
+keymap("n", "<leader>n", ":cnext<cr>", opts)
+keymap("n", "<leader>p", ":cprev<CR>", opts)
 
 vim.cmd([[
   set nocompatible
@@ -44,10 +44,10 @@ vim.cmd([[
   set autoindent
   set smartindent
   set expandtab
-  set tabstop=2
-  set softtabstop=2
+  "set tabstop=3
+  "set softtabstop=2
+  "set shiftwidth=2
   set smarttab
-  set shiftwidth=2
   set scrolloff=3
   set shortmess=caoOtTI
   set nobackup
