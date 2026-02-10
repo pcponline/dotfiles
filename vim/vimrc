@@ -203,8 +203,8 @@ nmap <leader>lb :buffers<CR>
 nmap <leader>ww :cwindow<CR>
 nmap <leader>wo :copen<CR>
 nmap <leader>wc :cclose<CR>
-nnoremap <leader><M-,> :cnext<CR>
-nnoremap <leader><M-.> :cprev<CR>
+nnoremap <leader>n :cnext<CR>
+nnoremap <leader>p :cprev<CR>
 nmap <leader>gw :silent! grep <C-R><C-W> -g "!{node_modules,.git}/**"<CR>
 nmap <leader>gs :call GrepPrompt()<CR>
 nmap <leader>k :bn<CR>
@@ -490,8 +490,8 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   set updatetime=100
 
   " common go macros
-  au FileType go nmap <leader>m ilog.Print("made")<CR><ESC>
-  au FileType go nmap <leader>n iif err != nil {return err}<CR><ESC>
+  "au FileType go nmap <leader>m ilog.Print("made")<CR><ESC>
+  "au FileType go nmap <leader>n iif err != nil {return err}<CR><ESC>
 
   let g:gruvbox_material_dim_inactive_windows = 1
   let g:gruvbox_material_foreground = 'original'
