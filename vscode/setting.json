@@ -175,9 +175,15 @@
   "go.buildFlags": [
     "-v"
   ],
+  "go.goroot": "/home/dyyoso/.local/go",
   "go.useLanguageServer": true,
   "go.testEnvFile": "",
   "go.toolsManagement.autoUpdate": true,
+  "go.alternateTools": {
+    "gopls": "/home/dyyoso/.local/bin/gopls"
+  },
+  "go.gopath": "/home/dyyoso/.local/share/go",
+  "go.inferGopath": false,
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -208,7 +214,8 @@
     // "editorWarning.foreground": "#00000000",
     // "editorInfo.foreground": "#00000000",
   },
-  "rust-analyzer.inlayHints.parameterHints.enable": false,
+  "workbench.sideBar.location": "left",
+  "workbench.activityBar.location": "hidden",
   "rust-analyzer.inlayHints.typeHints.enable": false,
   "rust-analyzer.inlayHints.typeHints.hideClosureInitialization": false,
   "rust-analyzer.inlayHints.typeHints.hideNamedConstructor": false,
@@ -223,7 +230,5 @@
   "rust-analyzer.inlayHints.closingBraceHints.minLines": 0,
   "rust-analyzer.completion.callable.snippets": "none",
   "rust-analyzer.semanticHighlighting.doc.comment.inject.enable": false,
-  "rust-analyzer.procMacro.ignored": {},
-  "workbench.sideBar.location": "right",
-  "workbench.activityBar.location": "hidden"
+  "rust-analyzer.procMacro.ignored": {}
 }
