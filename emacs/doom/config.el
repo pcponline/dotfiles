@@ -235,7 +235,7 @@
       "*" #'isearch-forward)
 
 ;; Show listchars (whitespace symbols) in all code buffers
-;; (add-hook 'prog-mode-hook #'whitespace-mode)
+(add-hook 'prog-mode-hook #'whitespace-mode)
 
 ;;;; Don’t show newlines
 (setq whitespace-style
@@ -243,7 +243,7 @@
         indentation empty space-after-tab tab-mark space-mark))
 
 (after! which-key
-  (setq which-key-idle-delay 0.3
+  (setq which-key-idle-delay 10000
         which-key-idle-secondary-delay 0.05
         which-key-show-early-on-C-h t))
 
