@@ -44,6 +44,8 @@
 (after! evil
   (blink-cursor-mode 1))
 
+(add-to-list 'initial-frame-alist '(fullscreen . maximized))
+
 ;;; change leader key to default vim
 (setq doom-leader-key ","
       doom-localleader-key "\\")
