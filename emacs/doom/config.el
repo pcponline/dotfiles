@@ -69,9 +69,20 @@
 (use-package! nerd-icons
   :custom
   ;; (nerd-icons-font-family  "Iosevka Nerd Font Mono")
-  ;; (nerd-icons-scale-factor 2)
-  ;; (nerd-icons-default-adjust -.075)
+  (nerd-icons-scale-factor 1.2)
+  (nerd-icons-default-adjust -.075)
+  (nerd-icons-font-family "FiraCode Nerd Font")
   (doom-modeline-major-mode-icon t))
+
+(after! doom-modeline
+  (doom-modeline-def-segment buffer-info
+    (concat
+     (doom-modeline-spc)
+     (doom-modeline--buffer-mode-icon)
+     (doom-modeline-spc)  ; This adds extra space
+     (doom-modeline--buffer-name))))
+
+(setq window-divider-default-bottom-width 0)
 
 (column-number-mode 1)
 (show-paren-mode 1)
@@ -230,6 +241,11 @@
 (setq whitespace-style
       '(face tabs spaces trailing space-before-tab
         indentation empty space-after-tab tab-mark space-mark))
+
+(after! which-key
+  (setq which-key-idle-delay 0.3
+        which-key-idle-secondary-delay 0.05
+        which-key-show-early-on-C-h t))
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `after!' block, otherwiseDoom's defaults may override your settings. E.g.
