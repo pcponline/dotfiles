@@ -237,6 +237,10 @@
 ;; Show listchars (whitespace symbols) in all code buffers
 (add-hook 'prog-mode-hook #'whitespace-mode)
 
+(after! whitespace
+  (custom-set-faces!
+    '(whitespace-tab :background nil :foreground "#4B5263")))
+
 ;;;; Don’t show newlines
 (setq whitespace-style
       '(face tabs spaces trailing space-before-tab
@@ -246,6 +250,28 @@
   (setq which-key-idle-delay 10000
         which-key-idle-secondary-delay 0.05
         which-key-show-early-on-C-h t))
+
+;; load go-specific dap package
+(after! dap-mode
+  (require 'dap-dlv-go))
+
+;; Better debugging
+(use-package! dape)
+; (with-eval-after-load 'dape
+;   ;; Add Go debug configuration
+;   (add-to-list 'dape-configs
+;                `(go-debug-main
+;                  modes (go-mode go-ts-mode)
+;                  command "dlv"
+;                  command-args ("dap" "--listen" "127.0.0.1::autoport")
+;                  command-cwd dape-command-cwd
+;                  port :autoport
+;                  :type "debug"
+;                  :request "launch"
+;                  :name "Debug Go Program"
+;                  :cwd "."
+;                  :program "."
+;                  :args [])))
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `after!' block, otherwiseDoom's defaults may override your settings. E.g.
