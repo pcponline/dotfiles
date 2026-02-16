@@ -1,3 +1,9 @@
 #!/bin/bash
 
 exec env PAGER=cat pydoc3 "$@"
+
+# #!/usr/bin/python3.14
+#
+# import pydoc
+# if __name__ == '__main__':
+#     pydoc.cli()
