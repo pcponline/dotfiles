@@ -262,14 +262,6 @@ alias temp='cd $(mktemp -d)'
 alias '?'=duck
 alias '??'=brave-w3m
 alias '???'=chat
-alias work="timer -f 50m -n '🔥️ Time to Work' && \
-	paplay /usr/share/sounds/freedesktop/stereo/complete.oga \
-	&& notify-send -u normal -i ~/.local/share/icons/tomato.png \
-	'Pomodoro' 'Work Timer is up! Take a rest 😴️'"
-alias rest="timer -f 10m -n '☕️ Time to Rest' && \
-	paplay /usr/share/sounds/freedesktop/stereo/complete.oga \
-	&& notify-send -u normal -i ~/.local/share/icons/tomato.png \
-	'Pomodoro' 'Break is over! Get back to work 😬'"
 
 # personal and private bashrc config
 _source_if "$HOME/.bash_personal"
