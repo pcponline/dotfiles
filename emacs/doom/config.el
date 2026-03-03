@@ -137,6 +137,13 @@
 (add-hook 'go-mode-hook #'lsp-deferred)
 (setq lsp-gopls-hover-kind "FullDocumentation")
 
+;; automatically format comments
+(add-hook 'go-mode-hook (lambda ()
+  (setq fill-column 72)
+  (setq comment-auto-fill-only-comments t)
+  (auto-fill-mode 1)
+  (setq-local comment-line-break-function #'comment-indent-new-line)))
+
 (add-hook 'python-mode-hook #'lsp-deferred)
 
 ;; Make sure you don't have other goimports hooks enabled.
