@@ -415,7 +415,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
 
 
   " lsp completion
-  " let g:go_def_mapping_enabled = 0
+  let g:go_def_mapping_enabled = 0
   "nmap <silent> gd <Plug>(coc-definition)
   "nmap <silent> gy <Plug>(coc-type-definition)
   "nmap <silent> gi <Plug>(coc-implementation)
@@ -495,7 +495,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "let g:go_fmt_options = '-s'
   let g:go_fmt_command = 'goimports'
   let g:go_fmt_autosave = 1
-  let g:go_gopls_enabled = 1
+  let g:go_gopls_enabled = 0
   let g:go_highlight_types = 1
   let g:go_highlight_fields = 1
   let g:go_highlight_functions = 1
