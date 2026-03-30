@@ -259,7 +259,7 @@ alias reload='exec $SHELL -l'
 alias scripts='cd $SCRIPTS'
 alias todo='$EDITOR $DOCUMENTS/tmpnotes/.todo.md'
 alias temp='cd $(mktemp -d)'
-alias '?'=duck
+alias '?'=brave-lynx
 alias '??'=brave-w3m
 alias '???'=chat
 
