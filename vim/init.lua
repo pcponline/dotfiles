@@ -11,6 +11,7 @@ local plugins = {
   -- "zettelkasten",
   "telescope",
   "autopairs",
+  "nvim_highlight_colors",
 }
 
 if vim.fn.has("nvim-0.10") == 1 then

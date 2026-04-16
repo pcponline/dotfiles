@@ -31,11 +31,11 @@ set autoindent
 set smartindent
 
 set expandtab
-"set tabstop=2
-"set softtabstop=2
+set tabstop=4
+set softtabstop=4
 set smarttab
 
-"set shiftwidth=2
+set shiftwidth=4
 
 if v:version >= 800
   " stop vim from silently messing with files that it shouldn't
@@ -395,6 +395,8 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
       Plug 'neoclide/coc.nvim', {'branch': 'release'}
       Plug 'nvim-lua/plenary.nvim',
       Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
+      Plug 'brenoprata10/nvim-highlight-colors',
+
       "harpoon setup
       Plug 'ThePrimeagen/harpoon', {'branch': 'harpoon2'}
       "gitsigns
@@ -519,7 +521,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "au FileType go nmap <leader>n iif err != nil {return err}<CR><ESC>
 
   let g:gruvbox_material_dim_inactive_windows = 1
-  let g:gruvbox_material_foreground = 'material'
+  let g:gruvbox_material_foreground = 'mix'
   let g:gruvbox_material_background = 'hard'
   let g:gruvbox_material_transparent_background = 1
   if !exists('g:colors_name') || g:colors_name !=# 'gruvbox-material'
