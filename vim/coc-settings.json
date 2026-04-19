@@ -3,7 +3,8 @@
   "suggest.enablePreselect": false,
   "languageserver": {
     "golang": {
-      "enable": false
+      "enable": false,
+      "filetypes": ["go"]
       // "command": "gopls",
       // "rootPatterns": ["go.mod", ".git/"],
       // "filetypes": ["go"],
@@ -25,6 +26,11 @@
         // "usePlaceholders": true,
         // "completeUnimported": true
       // }
+    },
+    "odin": {
+      "command": "ols",
+      "filetypes": ["odin"],
+      "rootPatterns": ["ols.json"]
     }
   },
 
@@ -46,6 +52,9 @@
   "python.linting.enabled": false,
   "python.formatting.provider": "none",
 
+  "[odin]": {
+    "coc.preferences.formatOnSave": true
+  },
   "[python]": {
     "inlayHint.enable": false
   },

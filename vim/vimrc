@@ -31,11 +31,11 @@ set autoindent
 set smartindent
 
 set expandtab
-set tabstop=4
-set softtabstop=4
+"set tabstop=4
+"set softtabstop=4
 set smarttab
 
-set shiftwidth=4
+"set shiftwidth=4
 
 if v:version >= 800
   " stop vim from silently messing with files that it shouldn't
@@ -97,6 +97,7 @@ set showmode
 " max text width
 set textwidth=72
 "set colorcolumn=+1
+"set colorcolumn=
 
 " left column
 set foldcolumn=0
@@ -520,10 +521,11 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "au FileType go nmap <leader>m ilog.Print("made")<CR><ESC>
   "au FileType go nmap <leader>n iif err != nil {return err}<CR><ESC>
 
-  let g:gruvbox_material_dim_inactive_windows = 1
-  let g:gruvbox_material_foreground = 'mix'
+  let g:gruvbox_material_foreground = 'original'
   let g:gruvbox_material_background = 'hard'
+  let g:gruvbox_material_dim_inactive_windows = 0
   let g:gruvbox_material_transparent_background = 1
+  let g:gruvbox_material_better_performance = 1
   if !exists('g:colors_name') || g:colors_name !=# 'gruvbox-material'
     try
       colorscheme gruvbox-material
@@ -542,24 +544,15 @@ autocmd TextYankPost * silent! lua vim.highlight.on_yank {higroup='Visual', time
 " open grep result in quickfix list
 autocmd QuickFixCmdPost *grep* cwindow
 
-" CoC Setup for Go
-"augroup CocGo
-"  autocmd!
-"  autocmd FileType go nnoremap <buffer> <silent> K :call CocActionAsync('doHover')<CR>
-"augroup END
+" odin format
+"autocmd vimleavepre *.odin !odinfmt -w %
 
-" CoC Setup for JS/TS only
-augroup CocJSTS
+" CoC Setup
+augroup CocSpecific
   autocmd!
-  autocmd FileType javascript,javascriptreact,typescript,typescriptreact let b:ale_enabled = 0
-  autocmd FileType javascript,javascriptreact,typescript,typescriptreact nnoremap <buffer> <silent> K :call CocActionAsync('doHover')<CR>
-augroup END
-
-" CoC Setup for python only
-augroup CocPython
-  autocmd!
-  autocmd FileType python,py let b:ale_enabled = 0
-  autocmd FileType python,py nnoremap <buffer> <silent> K :call CocActionAsync('doHover')<CR>
+  autocmd FileType odin,python,py,javascript,javascriptreact,typescript,typescriptreact let b:ale_enabled = 0
+  autocmd FileType odin,python,py,javascript,javascriptreact,typescript,typescriptreact
+          \ nnoremap <buffer> <silent> K :call CocActionAsync('doHover')<CR>
 augroup END
 
 " set TMUX window name to name of file
