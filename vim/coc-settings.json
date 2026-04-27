@@ -3,7 +3,8 @@
   "suggest.enablePreselect": false,
   "languageserver": {
     "golang": {
-      "enable": false,
+      "command": "gopls",
+      "rootPatterns": ["go.mod", ".vim/", ".git/", ".hg/"],
       "filetypes": ["go"]
       // "command": "gopls",
       // "rootPatterns": ["go.mod", ".git/"],
@@ -52,6 +53,9 @@
   "python.linting.enabled": false,
   "python.formatting.provider": "none",
 
+  "[go]": {
+    "coc.preferences.formatOnSave": true
+  },
   "[odin]": {
     "coc.preferences.formatOnSave": true
   },

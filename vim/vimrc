@@ -31,11 +31,11 @@ set autoindent
 set smartindent
 
 set expandtab
-"set tabstop=4
-"set softtabstop=4
+set tabstop=4
+set softtabstop=4
 set smarttab
 
-"set shiftwidth=4
+set shiftwidth=4
 
 if v:version >= 800
   " stop vim from silently messing with files that it shouldn't
@@ -96,7 +96,7 @@ set showmode
 
 " max text width
 set textwidth=72
-"set colorcolumn=+1
+set colorcolumn=101
 "set colorcolumn=
 
 " left column
@@ -266,29 +266,6 @@ au BufNewFile,BufRead *.go set nospell spellcapcheck=0
 au BufNewFile,BufRead commands.yaml set nospell
 au BufNewFile,BufRead *.{txt,md,adoc} set nospell
 
-" base default color changes (gruvbox dark friendly)
-hi StatusLine ctermfg=black ctermbg=NONE
-hi StatusLineNC ctermfg=black ctermbg=NONE
-hi Normal ctermbg=NONE
-hi Special ctermfg=cyan
-hi LineNr ctermfg=black ctermbg=NONE
-hi SpecialKey ctermfg=black ctermbg=NONE
-hi ModeMsg ctermfg=black cterm=NONE ctermbg=NONE
-hi MoreMsg ctermfg=black ctermbg=NONE
-hi NonText ctermfg=black ctermbg=NONE
-hi vimGlobal ctermfg=black ctermbg=NONE
-hi ErrorMsg ctermbg=234 ctermfg=darkred cterm=NONE
-hi Error ctermbg=234 ctermfg=darkred cterm=NONE
-hi SpellBad ctermbg=234 ctermfg=darkred cterm=NONE
-hi SpellRare ctermbg=234 ctermfg=darkred cterm=NONE
-hi Search ctermbg=236 ctermfg=darkred
-hi vimTodo ctermbg=236 ctermfg=darkred
-hi Todo ctermbg=236 ctermfg=darkred
-hi IncSearch ctermbg=236 cterm=NONE ctermfg=darkred
-hi MatchParen ctermbg=236 ctermfg=darkred
-hi SignColumn ctermbg=NONE " make gutter less annoying
-hi WinBar ctermfg=black ctermbg=NONE cterm=NONE
-
 " color overrides
 au FileType * hi StatusLine ctermfg=black ctermbg=NONE
 au FileType * hi StatusLineNC ctermfg=black ctermbg=NONE
@@ -312,7 +289,7 @@ au FileType * hi MatchParen ctermbg=236 ctermfg=darkred
 au FileType markdown,pandoc hi Title ctermfg=yellow ctermbg=NONE
 au FileType markdown,pandoc hi Operator ctermfg=yellow ctermbg=NONE
 au FileType markdown,pandoc set tw=0
-au FileType markdown,pandoc set wrap
+au FileType markdown,pandoc set wrap colorcolumn=
 au FileType markdown,pandoc,text,asciidoc set nonumber shiftwidth=2 tabstop=2 softtabstop=2
 au FileType yaml hi yamlBlockMappingKey ctermfg=NONE
 au FileType yaml set sw=2
@@ -380,7 +357,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   call plug#begin('~/.local/share/vim/plugins')
     Plug 'conradirwin/vim-bracketed-paste'
     Plug 'sainnhe/gruvbox-material'
-    Plug 'fatih/vim-go' " GoInstallBinaries separately
+    "Plug 'fatih/vim-go' " GoInstallBinaries separately
     Plug 'vim-pandoc/vim-pandoc'
     Plug 'rwxrob/vim-pandoc-syntax-simple'
     Plug 'dense-analysis/ale'
@@ -417,13 +394,15 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
     endif
   call plug#end()
 
+  "let g:vim_asciidoc_initial_foldlevel=1
+
+  " pandoc
+  let g:pandoc#formatting#mode = 'h' " A'
+  let g:pandoc#formatting#textwidth = 72
+  let g:pandoc#spell#enabled = 0
 
   " lsp completion
-  let g:go_def_mapping_enabled = 0
-  "nmap <silent> gd <Plug>(coc-definition)
-  "nmap <silent> gy <Plug>(coc-type-definition)
-  "nmap <silent> gi <Plug>(coc-implementation)
-  "nmap <silent> gr <Plug>(coc-references)
+  " let g:go_def_mapping_enabled = 0
 
   " use <tab> to trigger complete item
   function! CheckBackspace() abort
@@ -447,10 +426,8 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "      \ CheckBackspace() ? "\<Tab>" :
   "      \ coc#refresh()
 
-  "let g:vim_asciidoc_initial_foldlevel=1
-
   " disable ALE's LSP completion (use CoC instead)
-  " let g:ale_completion_enabled = 1
+  let g:ale_completion_enabled = 0
 
   set signcolumn=number
   let g:ale_set_signs = 1
@@ -490,31 +467,26 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   \   "javascript": ['tsserver', 'eslint', 'standard', 'xo', 'dprint', 'biome', 'tslint'],
   \}
 
-  " pandoc
-  let g:pandoc#formatting#mode = 'h' " A'
-  let g:pandoc#formatting#textwidth = 72
-  let g:pandoc#spell#enabled = 0
-
-  " golang (vim-go)
-  let g:go_fmt_fail_silently = 0
-  "let g:go_fmt_options = '-s'
-  let g:go_fmt_command = 'goimports'
-  let g:go_fmt_autosave = 1
-  let g:go_gopls_enabled = 0
-  let g:go_highlight_types = 1
-  let g:go_highlight_fields = 1
-  let g:go_highlight_functions = 1
-  let g:go_highlight_function_calls = 1
-  let g:go_highlight_function_parameters = 1
-  let g:go_highlight_operators = 1
-  let g:go_highlight_extra_types = 1
-  let g:go_highlight_variable_declarations = 1
-  let g:go_highlight_variable_assignments = 1
-  let g:go_highlight_build_constraints = 1
-  let g:go_highlight_diagnostic_errors = 1
-  let g:go_highlight_diagnostic_warnings = 1
-  let g:go_code_completion_enabled = 1
-  let g:go_auto_sameids = 0
+  "" golang (vim-go)
+  "let g:go_fmt_fail_silently = 0
+  ""let g:go_fmt_options = '-s'
+  "let g:go_fmt_command = 'goimports'
+  "let g:go_fmt_autosave = 1
+  "let g:go_gopls_enabled = 1
+  "let g:go_highlight_types = 1
+  "let g:go_highlight_fields = 1
+  "let g:go_highlight_functions = 1
+  "let g:go_highlight_function_calls = 1
+  "let g:go_highlight_function_parameters = 1
+  "let g:go_highlight_operators = 1
+  "let g:go_highlight_extra_types = 1
+  "let g:go_highlight_variable_declarations = 1
+  "let g:go_highlight_variable_assignments = 1
+  "let g:go_highlight_build_constraints = 1
+  "let g:go_highlight_diagnostic_errors = 1
+  "let g:go_highlight_diagnostic_warnings = 1
+  "let g:go_code_completion_enabled = 1
+  "let g:go_auto_sameids = 0
   set updatetime=100
 
   " common go macros
@@ -547,12 +519,23 @@ autocmd QuickFixCmdPost *grep* cwindow
 " odin format
 "autocmd vimleavepre *.odin !odinfmt -w %
 
+" Coc definition mapping
+function CocDef()
+  nmap <silent> gd <Plug>(coc-definition)
+  nmap <silent> gy <Plug>(coc-type-definition)
+  nmap <silent> gi <Plug>(coc-implementation)
+  nmap <silent> gr <Plug>(coc-references)
+endfunction
+
 " CoC Setup
 augroup CocSpecific
   autocmd!
-  autocmd FileType odin,python,py,javascript,javascriptreact,typescript,typescriptreact let b:ale_enabled = 0
-  autocmd FileType odin,python,py,javascript,javascriptreact,typescript,typescriptreact
+  autocmd FileType go,odin,python,py,javascript,javascriptreact,typescript,typescriptreact let g:ale_enabled = 0
+  autocmd FileType go,odin,python,py,javascript,javascriptreact,typescript,typescriptreact
           \ nnoremap <buffer> <silent> K :call CocActionAsync('doHover')<CR>
+  autocmd FileType go,odin,python,py,javascript,typescript call CocDef()
+  autocmd BufWritePre *.go :silent call CocAction('runCommand', 'editor.action.organizeImport')
+  autocmd BufWritePre *.odin :silent call CocAction('runCommand', 'editor.action.organizeImport')
 augroup END
 
 " set TMUX window name to name of file
