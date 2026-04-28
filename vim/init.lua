@@ -7,7 +7,7 @@ vim.cmd("source ~/.vimrc")
 local plugins = {
   "treesitter",
   "gitsigns",
-  "harpoon",
+  -- "harpoon",
   -- "zettelkasten",
   "telescope",
   "autopairs",

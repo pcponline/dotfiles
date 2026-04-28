@@ -294,7 +294,7 @@ au FileType markdown,pandoc,text,asciidoc set nonumber shiftwidth=2 tabstop=2 so
 au FileType yaml hi yamlBlockMappingKey ctermfg=NONE
 au FileType yaml set sw=2
 au FileType sh,bash set sw=2
-au FileType c set sw=8
+au FileType c set sw=4
 au FileType markdown,pandoc,asciidoc noremap j gj
 au FileType markdown,pandoc,asciidoc noremap k gk
 au FileType sh,bash set noet
@@ -374,13 +374,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
       Plug 'nvim-lua/plenary.nvim',
       Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
       Plug 'brenoprata10/nvim-highlight-colors',
-
-      "harpoon setup
-      Plug 'ThePrimeagen/harpoon', {'branch': 'harpoon2'}
-      "gitsigns
       Plug 'lewis6991/gitsigns.nvim',
-      "markdown preview
-      Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && npx --yes yarn install' }
       if exists('$NVIM_SCREENKEY')
        Plug 'NStefan002/screenkey.nvim'
       endif
