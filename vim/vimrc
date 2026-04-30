@@ -36,13 +36,14 @@ set softtabstop=4
 set smarttab
 
 set shiftwidth=4
+set list
 
 if v:version >= 800
   " stop vim from silently messing with files that it shouldn't
   set nofixendofline
   " better ascii friendly listchars
-  set listchars=space:*,trail:*,nbsp:*,extends:>,precedes:<,tab:\|>
-  set listchars+=eol:↩
+  set listchars=space:·,trail:·,nbsp:·,extends:>,precedes:<,tab:\|>
+  set listchars+=eol:¬
   " disable automatic folding
   set foldmethod=manual
   set nofoldenable

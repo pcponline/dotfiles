@@ -13,8 +13,8 @@ return {
   window_close_confirmation = 'NeverPrompt',
   default_prog = {'/usr/sbin/bash','--login'},
   color_scheme = 'GruvboxDarkHard',
-  font = wezterm.font('Iosevka Nerd Font Mono'),
-  font_size = 12,
+  font = wezterm.font("Iosevka Nerd Font Mono", { weight = "Bold" }),
+  font_size = 9,
   colors = {
   --  cursor_bg = '#928374',
   --  cursor_border = '#928374',
