@@ -268,6 +268,9 @@ au BufNewFile,BufRead commands.yaml set nospell
 au BufNewFile,BufRead *.{txt,md,adoc} set nospell
 
 " color overrides
+au FileType * hi Comment ctermfg=black ctermbg=NONE
+au FileType * hi CursorLine guibg=#32302F guifg=NONE
+au FileType * hi ColorColumn ctermbg=238 guibg=#0A0A0A
 au FileType * hi StatusLine ctermfg=black ctermbg=NONE
 au FileType * hi StatusLineNC ctermfg=black ctermbg=NONE
 au FileType * hi Normal ctermbg=NONE
@@ -276,9 +279,8 @@ au FileType * hi LineNr ctermfg=black ctermbg=NONE
 au FileType * hi SpecialKey ctermfg=black ctermbg=NONE
 au FileType * hi ModeMsg ctermfg=black cterm=NONE ctermbg=NONE
 au FileType * hi MoreMsg ctermfg=black ctermbg=NONE
-au FileType * hi NonText ctermfg=black ctermbg=NONE
+au FileType * hi NonText ctermfg=black ctermbg=NONE guifg=#1A1A1A
 au FileType * hi vimGlobal ctermfg=black ctermbg=NONE
-au FileType * hi Comment ctermfg=black ctermbg=NONE
 au FileType * hi ErrorMsg ctermbg=234 ctermfg=darkred cterm=NONE
 au FileType * hi Error ctermbg=234 ctermfg=darkred cterm=NONE
 au FileType * hi SpellBad ctermbg=234 ctermfg=darkred cterm=NONE
@@ -286,7 +288,11 @@ au FileType * hi SpellRare ctermbg=234 ctermfg=darkred cterm=NONE
 au FileType * hi Search ctermbg=236 ctermfg=darkred
 au FileType * hi vimTodo ctermbg=236 ctermfg=darkred
 au FileType * hi Todo ctermbg=236 ctermfg=darkred
+au FileType * hi IncSearch ctermbg=236 cterm=NONE ctermfg=darkred
 au FileType * hi MatchParen ctermbg=236 ctermfg=darkred
+au FileType * hi SignColumn ctermbg=NONE " make gutter less annoying
+au FileType * hi WinBar ctermfg=black ctermbg=NONE cterm=NONE
+au FileType * hi Whitespace ctermfg=238 guifg=#1C1C1C
 au FileType markdown,pandoc hi Title ctermfg=yellow ctermbg=NONE
 au FileType markdown,pandoc hi Operator ctermfg=yellow ctermbg=NONE
 au FileType markdown,pandoc set tw=0
@@ -295,7 +301,7 @@ au FileType markdown,pandoc,text,asciidoc set nonumber shiftwidth=2 tabstop=2 so
 au FileType yaml hi yamlBlockMappingKey ctermfg=NONE
 au FileType yaml set sw=2
 au FileType sh,bash set sw=2
-au FileType c set sw=4
+"au FileType c set sw=4
 au FileType markdown,pandoc,asciidoc noremap j gj
 au FileType markdown,pandoc,asciidoc noremap k gk
 au FileType sh,bash set noet
