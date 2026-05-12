@@ -20,34 +20,6 @@ if vim.fn.has("nvim-0.10") == 1 then
   end
 end
 
---vim.cmd([[
---    " base default color changes (gruvbox dark friendly)
---    hi CursorLine guibg=#32302F guifg=NONE
---    hi ColorColumn ctermbg=238 guibg=#0A0A0A
---    hi StatusLine ctermfg=black ctermbg=NONE
---    hi StatusLineNC ctermfg=black ctermbg=NONE
---    hi Normal ctermbg=NONE
---    hi Special ctermfg=cyan
---    hi LineNr ctermfg=black ctermbg=NONE
---    hi SpecialKey ctermfg=black ctermbg=NONE
---    hi ModeMsg ctermfg=black cterm=NONE ctermbg=NONE
---    hi MoreMsg ctermfg=black ctermbg=NONE
---    hi NonText ctermfg=black ctermbg=NONE guifg=#1A1A1A
---    hi vimGlobal ctermfg=black ctermbg=NONE
---    hi ErrorMsg ctermbg=234 ctermfg=darkred cterm=NONE
---    hi Error ctermbg=234 ctermfg=darkred cterm=NONE
---    hi SpellBad ctermbg=234 ctermfg=darkred cterm=NONE
---    hi SpellRare ctermbg=234 ctermfg=darkred cterm=NONE
---    hi Search ctermbg=236 ctermfg=darkred
---    hi vimTodo ctermbg=236 ctermfg=darkred
---    hi Todo ctermbg=236 ctermfg=darkred
---    hi IncSearch ctermbg=236 cterm=NONE ctermfg=darkred
---    hi MatchParen ctermbg=236 ctermfg=darkred
---    hi SignColumn ctermbg=NONE " make gutter less annoying
---    hi WinBar ctermfg=black ctermbg=NONE cterm=NONE
---    hi Whitespace ctermfg=238 guifg=#1C1C1C
---]])
-
 vim.diagnostic.config({
 	signs = {
 		text = {

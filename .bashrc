@@ -64,9 +64,9 @@ __ps1() {
 
 	[[ "${VENVS[$PWD]}" =~ ^y ]] && PS1="${PS1//\$/🐍}"
 
-	# if _have tmux && [[ -n "$TMUX" ]]; then
-	# 	tmux rename-window "$(wd)"
-	# fi
+	if _have tmux && [[ -n "$TMUX" ]]; then
+		tmux rename-window "$(wd)"
+	fi
 }
 
 wd() {
