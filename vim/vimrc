@@ -82,11 +82,7 @@ set noswapfile
 set nowritebackup
 
 set icon
-if !has('nvim')
-    set signcolumn=no
-else
-    set signcolumn=number
-endif
+set signcolumn=number
 
 "" not a fan of bracket matching or folding
 "if has("eval") " vim-tiny detection
@@ -422,14 +418,15 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "   Perl::Critic
 
   let lspOpts = #{
-    \ autoComplete: v:true,
+    \ autoComplete: v:false,
     \ autoHighlightDiags: v:true,
     \ diagSignHintText: '✨',
     \ diagSignErrorText: '🔥',
     \ diagSignInfoText: '💡',
     \ diagSignWarningText: '❗️',
-    \ showDiagWithVirtualText: v:true,
-    \ diagVirtualTextAlign: 'after',
+    \ showDiagOnStatusLine: v:true,
+    "\ showDiagWithVirtualText: v:true,
+    "\ diagVirtualTextAlign: 'after',
     \ }
 
   autocmd User LspSetup call LspOptionsSet(lspOpts)
@@ -440,7 +437,6 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
       \   filetype: ['odin'],
       \   path: '/home/dyyoso/.local/bin/ols',
       \   args: [],
-      \   syncInit: v:true
       \ },
       \
       \ #{
