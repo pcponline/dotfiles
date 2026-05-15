@@ -82,6 +82,11 @@ set noswapfile
 set nowritebackup
 
 set icon
+if !has('nvim')
+    set signcolumn=no
+else
+    set signcolumn=number
+endif
 
 "" not a fan of bracket matching or folding
 "if has("eval") " vim-tiny detection
@@ -187,11 +192,14 @@ map <leader>cr :silent! CocRestart<CR>
 map <leader>d :CocDiagnostics<CR>
 map <leader><F1> :set nonumber!<CR>
 nmap <F2> :call <SID>SynStack()<CR>
-"set pastetoggle=<F3>
 map <F4> :set list!<CR>
 map <F5> :set cursorline!<CR>
 map <F7> :set spell!<CR>
 map <F12> :set fdm=indent<CR>
+
+if !has('nvim') && v:version >= 800
+    set pastetoggle=<F3>
+endif
 
 " make Y consistent with D and C (yank til end)
 map Y y$
@@ -315,7 +323,7 @@ au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g
 
 " enable omni-completion
 set omnifunc=syntaxcomplete#Complete
-set completeopt=menu,menuone,popup
+set completeopt=menu,menuone,noselect,popup
 "imap <tab> <c-x><c-o>
 
 " Install vim-plug if not found
@@ -336,11 +344,11 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   call plug#begin('~/.local/share/vim/plugins')
     Plug 'conradirwin/vim-bracketed-paste'
     Plug 'sainnhe/gruvbox-material'
-    "Plug 'fatih/vim-go' " GoInstallBinaries separately
     Plug 'vim-pandoc/vim-pandoc'
     Plug 'rwxrob/vim-pandoc-syntax-simple'
-    Plug 'dense-analysis/ale'
     Plug 'windwp/nvim-autopairs'
+    "Plug 'fatih/vim-go' " GoInstallBinaries separately
+    "Plug 'dense-analysis/ale'
     "Plug 'habamax/vim-asciidoctor'
     "Plug 'kana/vim-textobj-user'
     "Plug 'mjakl/vim-asciidoc'
@@ -357,6 +365,10 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
       endif
     endif
 
+    if !has('nvim') && v:version >= 900
+      Plug 'yegappan/lsp'
+    endif
+
     if has('nvim') || v:version >= 800
       Plug 'xolox/vim-misc'
       Plug 'xolox/vim-lua-ftplugin'
@@ -369,6 +381,11 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
 
   if has('nvim')
       let g:ale_enabled = 0
+      let g:ale_set_signs = 1
+      let g:ale_sign_info = '✨'
+      let g:ale_sign_error = '🔥'
+      let g:ale_sign_warning = '❗️'
+      let g:ale_sign_hint = '💡'
   endif
 
   " pandoc
@@ -400,16 +417,49 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "      \ CheckBackspace() ? "\<Tab>" :
   "      \ coc#refresh()
 
-  set signcolumn=number
-  let g:ale_set_signs = 1
-  let g:ale_sign_info = '✨'
-  let g:ale_sign_error = '🔥'
-  let g:ale_sign_warning = '❗️'
-  let g:ale_sign_hint = '💡'
-
   " perl stuff needs cpan install (brew also works):
   "   Perl::Tidy
   "   Perl::Critic
+
+  let lspOpts = #{
+    \ autoComplete: v:true,
+    \ autoHighlightDiags: v:true,
+    \ diagSignHintText: '✨',
+    \ diagSignErrorText: '🔥',
+    \ diagSignInfoText: '💡',
+    \ diagSignWarningText: '❗️',
+    \ showDiagWithVirtualText: v:true,
+    \ diagVirtualTextAlign: 'after',
+    \ }
+
+  autocmd User LspSetup call LspOptionsSet(lspOpts)
+
+  let lspServers = [
+      \ #{
+      \   name: 'ols',
+      \   filetype: ['odin'],
+      \   path: '/home/dyyoso/.local/bin/ols',
+      \   args: [],
+      \   syncInit: v:true
+      \ },
+      \
+      \ #{
+      \   name: 'gopls',
+      \   filetype: ['go', 'gomod'],
+      \   path: '/home/dyyoso/.local/bin/gopls',
+      \   args: ['serve'],
+      \   syncInit: v:true,
+      \ },
+      \
+      \ #{
+      \   name: 'typescript',
+      \   filetype: ['javascript', 'typescript'],
+      \   path: '/home/dyyoso/.config/nvm/versions/node/v25.3.0/bin/typescript-language-server',
+      \   args: ['--stdio'],
+      \ }
+  \ ]
+
+  autocmd User LspSetup call LspAddServer(lspServers)
 
   " gopls, gometalinter, gobuild, gofmt
   let g:ale_linters = {
@@ -462,10 +512,6 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "let g:go_auto_sameids = 0
   set updatetime=100
 
-  " common go macros
-  "au FileType go nmap <leader>m ilog.Print("made")<CR><ESC>
-  "au FileType go nmap <leader>n iif err != nil {return err}<CR><ESC>
-
   let g:gruvbox_material_foreground = 'original'
   let g:gruvbox_material_background = 'hard'
   let g:gruvbox_material_dim_inactive_windows = 0
@@ -485,6 +531,7 @@ endif
 
 " open grep result in quickfix list
 autocmd QuickFixCmdPost *grep* cwindow
+autocmd BufNewFile,BufRead *.odin set filetype=odin
 
 " odin format
 " autocmd vimleavepre *.odin !odinfmt . -stdin
@@ -510,6 +557,19 @@ if has('nvim')
       autocmd BufWritePre *.go :silent call CocAction('runCommand', 'editor.action.organizeImport')
       autocmd BufWritePre *.odin :silent call CocAction('runCommand', 'editor.action.organizeImport')
     augroup END
+endif
+
+if !has('nvim') && v:version >= 900
+    nnoremap <silent> gd <Cmd>LspGotoDefinition<CR>
+    nnoremap <silent> gy <Cmd>LspGotoTypeDef<CR>
+    nnoremap <silent> gi <Cmd>LspGotoImpl<CR>
+    nnoremap <silent> gr <Cmd>LspShowReferences<CR>
+    augroup LspKeys
+        autocmd!
+        autocmd FileType odin,go,c,cpp,typescript,javascript nnoremap <buffer><silent> K <Cmd>LspHover<CR>
+    augroup END
+    nnoremap <silent> ca <Cmd>LspCodeAction<CR>
+    nnoremap <silent> <leader>f <Cmd>LspFormat<CR>
 endif
 
 " set TMUX window name to name of file
