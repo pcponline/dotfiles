@@ -342,7 +342,6 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
     Plug 'sainnhe/gruvbox-material'
     Plug 'vim-pandoc/vim-pandoc'
     Plug 'rwxrob/vim-pandoc-syntax-simple'
-    Plug 'windwp/nvim-autopairs'
     "Plug 'fatih/vim-go' " GoInstallBinaries separately
     "Plug 'dense-analysis/ale'
     "Plug 'habamax/vim-asciidoctor'
@@ -355,6 +354,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
       Plug 'nvim-lua/plenary.nvim',
       Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
       Plug 'brenoprata10/nvim-highlight-colors',
+      Plug 'windwp/nvim-autopairs'
       Plug 'lewis6991/gitsigns.nvim',
       if exists('$NVIM_SCREENKEY')
        Plug 'NStefan002/screenkey.nvim'
@@ -424,14 +424,22 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
     \ diagSignErrorText: '🔥',
     \ diagSignInfoText: '💡',
     \ diagSignWarningText: '❗️',
-    \ showDiagOnStatusLine: v:true,
-    "\ showDiagWithVirtualText: v:true,
-    "\ diagVirtualTextAlign: 'after',
+    \ showDiagOnStatusLine: v:false,
+    \ showDiagWithVirtualText: v:true,
+    \ diagVirtualTextAlign: 'after',
+    \ showDiagWithSign: v:false,
     \ }
 
   autocmd User LspSetup call LspOptionsSet(lspOpts)
 
   let lspServers = [
+      \ #{
+      \   name: 'clangd',
+      \   filetype: ['c', 'cpp'],
+      \   path: '/usr/sbin/clangd',
+      \   args: ['--background-index']
+      \  },
+      \
       \ #{
       \   name: 'ols',
       \   filetype: ['odin'],
@@ -448,7 +456,7 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
       \ },
       \
       \ #{
-      \   name: 'typescript',
+      \   name: 'typescriptlang',
       \   filetype: ['javascript', 'typescript'],
       \   path: '/home/dyyoso/.config/nvm/versions/node/v25.3.0/bin/typescript-language-server',
       \   args: ['--stdio'],
@@ -556,16 +564,17 @@ if has('nvim')
 endif
 
 if !has('nvim') && v:version >= 900
-    nnoremap <silent> gd <Cmd>LspGotoDefinition<CR>
-    nnoremap <silent> gy <Cmd>LspGotoTypeDef<CR>
-    nnoremap <silent> gi <Cmd>LspGotoImpl<CR>
-    nnoremap <silent> gr <Cmd>LspShowReferences<CR>
     augroup LspKeys
         autocmd!
-        autocmd FileType odin,go,c,cpp,typescript,javascript nnoremap <buffer><silent> K <Cmd>LspHover<CR>
+        autocmd FileType odin,go,typescript,javascript
+            \ nnoremap <buffer><silent> gd <Cmd>LspGotoDefinition<CR> |
+            \ nnoremap <buffer><silent> gy <Cmd>LspGotoTypeDef<CR> |
+            \ nnoremap <buffer><silent> gi <Cmd>LspGotoImpl<CR> |
+            \ nnoremap <buffer><silent> gr <Cmd>LspShowReferences<CR> |
+            \ nnoremap <buffer><silent> K  <Cmd>LspHover<CR> |
+            \ nnoremap <buffer><silent> ca <Cmd>LspCodeAction<CR> |
+            \ nnoremap <buffer><silent> <leader>f <Cmd>LspFormat<CR>
     augroup END
-    nnoremap <silent> ca <Cmd>LspCodeAction<CR>
-    nnoremap <silent> <leader>f <Cmd>LspFormat<CR>
 endif
 
 " set TMUX window name to name of file
