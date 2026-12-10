@@ -33,47 +33,47 @@ PROMPT_MAX=95
 PROMPT_AT=@
 
 __ps1() {
-	local P='$' dir="${PWD##*/}" B countme short long double \
-		r='\[\e[31m\]' h='\[\e[34m\]' \
-		u='\[\e[33m\]' p='\[\e[34m\]' w='\[\e[35m\]' \
-		b='\[\e[36m\]' x='\[\e[0m\]' \
-		g="\[\033[38;2;90;82;76m\]"
+  local P='$' dir="${PWD##*/}" B countme short long double \
+    r='\[\e[31m\]' h='\[\e[34m\]' \
+    u='\[\e[33m\]' p='\[\e[34m\]' w='\[\e[35m\]' \
+    b='\[\e[36m\]' x='\[\e[0m\]' \
+    g="\[\033[38;2;90;82;76m\]"
 
-	[[ $EUID == 0 ]] && P='#' && u=$r && p=$u # root
-	[[ $PWD = / ]] && dir=/
-	[[ $PWD = "$HOME" ]] && dir='~'
+  [[ $EUID == 0 ]] && P='#' && u=$r && p=$u # root
+  [[ $PWD = / ]] && dir=/
+  [[ $PWD = "$HOME" ]] && dir='~'
 
-	B=$(git branch --show-current 2>/dev/null)
-	[[ $dir = "$B" ]] && B=.
-	countme="$USER$PROMPT_AT$(hostname):$dir($B)\$ "
+  B=$(git branch --show-current 2>/dev/null)
+  [[ $dir = "$B" ]] && B=.
+  countme="$USER$PROMPT_AT$(hostname):$dir($B)\$ "
 
-	[[ $B == master || $B == main ]] && b="$r"
-	[[ -n "$B" ]] && B="$g($b$B$g)"
+  [[ $B == master || $B == main ]] && b="$r"
+  [[ -n "$B" ]] && B="$g($b$B$g)"
 
-	short="$u\u$g$PROMPT_AT$h\h$g:$w$dir$B$p$P$x "
-	long="${g}╔ $u\u$g$PROMPT_AT$h\h$g:$w$dir$B\n${g}╚ $p$P$x "
-	double="${g}╔ $u\u$g$PROMPT_AT$h\h$g:$w$dir\n${g}║ $B\n${g}╚ $p$P$x "
+  short="$u\u$g$PROMPT_AT$h\h$g:$w$dir$B$p$P$x "
+  long="${g}╔ $u\u$g$PROMPT_AT$h\h$g:$w$dir$B\n${g}╚ $p$P$x "
+  double="${g}╔ $u\u$g$PROMPT_AT$h\h$g:$w$dir\n${g}║ $B\n${g}╚ $p$P$x "
 
-	if ((${#countme} > PROMPT_MAX)); then
-		PS1="$double"
-	elif ((${#countme} > PROMPT_LONG)); then
-		PS1="$long"
-	else
-		PS1="$short"
-	fi
+  if ((${#countme} > PROMPT_MAX)); then
+    PS1="$double"
+  elif ((${#countme} > PROMPT_LONG)); then
+    PS1="$long"
+  else
+    PS1="$short"
+  fi
 
-	[[ "${VENVS[$PWD]}" =~ ^y ]] && PS1="${PS1//\$/🐍}"
+  [[ "${VENVS[$PWD]}" =~ ^y ]] && PS1="${PS1//\$/🐍}"
 
-	if _have tmux && [[ -n "$TMUX" ]]; then
-		tmux rename-window "$(wd)"
-	fi
+  if _have tmux && [[ -n "$TMUX" ]]; then
+    tmux rename-window "$(wd)"
+  fi
 }
 
 wd() {
-	dir="${PWD##*/}"
-	parent="${PWD%"/${dir}"}"
-	parent="${parent##*/}"
-	echo "$parent/$dir"
+  dir="${PWD##*/}"
+  parent="${PWD%"/${dir}"}"
+  parent="${parent##*/}"
+  echo "$parent/$dir"
 } && export wd
 
 found-venv() { test -e .venv/bin/activate; }
@@ -83,16 +83,16 @@ declare -A VENVS
 export VENVS
 
 llvenv() {
-	found-venv || return
-	venv-is-on && return
-	test -n "${VENVS[$PWD]}" && return
-	read -rp "Want to activate the .venv? [Y/n]" answer
-	answer=${answer,,}
-	test -z "$answer" && answer=y
-	VENVS["$PWD"]="$answer"
-	if [[ $answer =~ ^y ]]; then
-		. .venv/bin/activate
-	fi
+  found-venv || return
+  venv-is-on && return
+  test -n "${VENVS[$PWD]}" && return
+  read -rp "Want to activate the .venv? [Y/n]" answer
+  answer=${answer,,}
+  test -z "$answer" && answer=y
+  VENVS["$PWD"]="$answer"
+  if [[ $answer =~ ^y ]]; then
+    . .venv/bin/activate
+  fi
 }
 
 PROMPT_COMMAND="llvenv;__ps1"
@@ -101,7 +101,7 @@ PROMPT_COMMAND="llvenv;__ps1"
 # ==== ENVIRONMENT VARIABLES ====
 # ===============================
 
-export USER="${USER:-$(whoami)}"
+export USER="pcponline"
 export GITUSER="$USER"
 export REPOS="$HOME/Repos"
 export GHREPOS="$REPOS/github.com/$GITUSER"
@@ -110,13 +110,13 @@ export SCRIPTS="$HOME/Scripts"
 export DOCUMENTS="$HOME/Documents"
 export CODE="$HOME/Code"
 export DOWNLOADS="$HOME/Downloads"
-export BUN_INSTALL="$HOME/.bun"
-export CARGO_HOME="$HOME/.cargo"
-export GOPATH="$HOME/.local/share/go"
-export GOBIN="$HOME/.local/bin"
-export GOPROXY=direct
-export CGO_ENABLED=0
-export PYTHONDONTWRITEBYTECODE=2
+#export BUN_INSTALL="$HOME/.bun"
+#export CARGO_HOME="$HOME/.cargo"
+#export GOPATH="$HOME/.local/share/go"
+#export GOBIN="$HOME/.local/bin"
+#export GOPROXY=direct
+#export CGO_ENABLED=0
+#export PYTHONDONTWRITEBYTECODE=2
 # export TERM="xterm-256color"
 # export COLORTERM="truecolor"
 
@@ -132,90 +132,93 @@ export LESS_TERMCAP_us=$'\e[4m'          # start underline
 export LESS_TERMCAP_ue=$'\e[0m'          # end underline
 
 set-editor() {
-	export EDITOR="$1"
-	export VISUAL="$1"
-	export GH_EDITOR="$1"
-	export GIT_EDITOR="$1"
-	alias v="\$EDITOR"
+  export EDITOR="$1"
+  export VISUAL="$1"
+  export GH_EDITOR="$1"
+  export GIT_EDITOR="$1"
+  alias v="\$EDITOR"
 }
 _have "vim" && set-editor vim
 _have "nvim" && set-editor nvim
 
 # export without -f work in bash 4.3+
 envx() {
-	local envfile="${1:-"$HOME/.env"}"
-	[[ ! -e "$envfile" ]] && echo "$envfile not found" && return 1
-	while IFS= read -r line; do
-		name=${line%%=*}
-		value=${line#*=}
-		[[ -z "${name}" || $name =~ ^# ]] && continue
-		export "$name"="$value"
-	done <"$envfile"
+  local envfile="${1:-"$HOME/.env"}"
+  [[ ! -e "$envfile" ]] && echo "$envfile not found" && return 1
+  while IFS= read -r line; do
+    name=${line%%=*}
+    value=${line#*=}
+    [[ -z "${name}" || $name =~ ^# ]] && continue
+    export "$name"="$value"
+  done <"$envfile"
 } && export -f envx
 
 [[ -e "$HOME/.env" ]] && envx "$HOME/.env"
 
 clone() {
-	local repo="$1" user
-	local repo="${repo#https://github.com/}"
-	local repo="${repo#git@github.com:}"
-	if [[ $repo =~ / ]]; then
-		user="${repo%%/*}"
-	else
-		user="$GITUSER"
-		[[ -z "$user" ]] && user="$USER"
-	fi
-	local name="${repo##*/}"
-	local userd="$REPOS/github.com/$user"
-	local path="$userd/$name"
-	[[ -d "$path" ]] && cd "$path" && return
-	mkdir -p "$userd"
-	cd "$userd"
-	echo gh repo clone "$user/$name" -- --recurse-submodule
-	gh repo clone "$user/$name" -- --recurse-submodule
-	cd "$name"
+  local repo="$1" user
+  local repo="${repo#https://github.com/}"
+  local repo="${repo#git@github.com:}"
+  if [[ $repo =~ / ]]; then
+    user="${repo%%/*}"
+  else
+    user="$GITUSER"
+    [[ -z "$user" ]] && user="$USER"
+  fi
+  local name="${repo##*/}"
+  local userd="$REPOS/github.com/$user"
+  local path="$userd/$name"
+  [[ -d "$path" ]] && cd "$path" && return
+  mkdir -p "$userd"
+  cd "$userd"
+  echo gh repo clone "$user/$name" -- --recurse-submodule
+  gh repo clone "$user/$name" -- --recurse-submodule
+  cd "$name"
 } && export -f clone
 
-pathprepend() {
-	for arg in "$@"; do
-		test -d "$arg" || continue
-		PATH=${PATH//:"$arg:"/:}
-		PATH=${PATH/#"$arg:"/}
-		PATH=${PATH/%":$arg"/}
-		export PATH="$arg${PATH:+":${PATH}"}"
-	done
-} && export -f pathprepend
-
 pathappend() {
-	declare arg
-	for arg in "$@"; do
-		test -d "$arg" || continue
-		PATH=${PATH//":$arg:"/:}
-		PATH=${PATH/#"$arg:"/}
-		PATH=${PATH/%":$arg"/}
-		export PATH="${PATH:+"$PATH:"}$arg"
-	done
+  declare arg
+  for arg in "$@"; do
+    test -d "$arg" || continue
+    PATH=${PATH//":$arg:"/:}
+    PATH=${PATH/#"$arg:"/}
+    PATH=${PATH/%":$arg"/}
+    export PATH="${PATH:+"$PATH:"}$arg"
+  done
 } && export -f pathappend
 
+pathprepend() {
+  declare arg
+  for arg in "$@"; do
+    test -d "$arg" || continue
+    PATH=${PATH//":$arg:"/:}
+    PATH=${PATH/#"$arg:"/}
+    PATH=${PATH/%":$arg"/}
+    export PATH="$arg${PATH:+":${PATH}"}"
+  done
+} && export -f pathprepend
+
+# NOTE(pcp): using tabs instead of spaces will break the code.
+# adding comment before the added path will break the code.
 pathprepend \
-	"$BUN_INSTALL/bin" \
-	"$CARGO_HOME/bin" \
-	"$NVM_DIR/versions/node/$(node -v)/bin" \
-	"$HOME/.deno/bin" \
-	"$HOME/.local/go/bin" \
-	"$HOME/.local/bin" \
-	/usr/local/go/bin \
-	/usr/local/bin \
-	"$SCRIPTS" \
-	"$HOME/.config/emacs/bin"
+  /usr/local/bin \
+  "$HOME/.local/bin" \
+  "$SCRIPTS"
+  #"$BUN_INSTALL/bin" \
+  #"$CARGO_HOME/bin" \
+  #"$NVM_DIR/versions/node/$(node -v)/bin" \
+  #"$HOME/.deno/bin" \
+  #"$HOME/.local/go/bin" \
+  # /usr/local/go/bin \
+  #"$HOME/.config/emacs/bin" \
 
 pathappend \
-	/usr/local/bin \
-	/usr/local/sbin \
-	/usr/sbin \
-	/usr/bin \
-	/sbin \
-	/bin
+  /usr/local/bin \
+  /usr/local/sbin \
+  /usr/sbin \
+  /usr/bin \
+  /sbin \
+  /bin
 
 # cd path
 export CDPATH=".:$HOME:$GHREPOS:$DOTFILES:$REPOS"
@@ -281,16 +284,16 @@ _have pomo && . <(pomo completion bash)
 
 # dir colors
 if _have dircolors; then
-	if [[ -r "$HOME/.dircolors" ]]; then
-		eval "$(dircolors -b "$HOME/.dircolors")"
-	else
-		eval "$(dircolors -b)"
-	fi
+  if [[ -r "$HOME/.dircolors" ]]; then
+    eval "$(dircolors -b "$HOME/.dircolors")"
+  else
+    eval "$(dircolors -b)"
+  fi
 fi
 
 # TMUX
 if [[ -z "$TMUX" && "$TERM" = "xterm-ghostty" ]]; then
-	tmux attach || tmux && exit
+  tmux attach || tmux && exit
 fi
 
 # nvm
